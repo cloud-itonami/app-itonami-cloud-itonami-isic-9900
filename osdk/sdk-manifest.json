@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-990-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9900",
+  "ontologySha256": "06fb67bd8ccd83cef770170d9a4ee67dd2b44a105c575ea921bfc0c8a631e13d",
+  "ontologyMetadataSha256": "ffefce3dfc71d0384fc9dce4539a5ab0b37ddedfe7b12c57739aff31859592ec",
+  "sdkTreeSha256": "d4fd95f7d4c653c897f981cdba1bd03cb5c389ab95d37f2bcb68068110b8070e",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0946831006bc66793730f5316005debb5768bac13f842cc1793deff5038a228e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a434e6f07015e986eaa54a69de6c0f3fb529441859ea266519557aa48010d677"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "92c841094bb4cc1d7b435f0eceb8e66b41d0ae04c7b6e5e8ec0240e986d25b71"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceGovernorPhase.ts",
+      "sha256": "a8ad1db2f28577109622c2c6120d886a203b7d5ef12e937812a5ad0af7103d3b"
+    },
+    {
+      "path": "sdk/ontology/actions/approveMissionDispatch.ts",
+      "sha256": "d4b2c5bdb386f3183ffb0fcdf0e4e04d2e7dcde20d567aaf36fb599a05a27f67"
+    },
+    {
+      "path": "sdk/ontology/actions/publishPublicReport.ts",
+      "sha256": "b557967b80f44dfb4509a9d913f07353c96db4ddd6e49e4347210b8a3444c03a"
+    },
+    {
+      "path": "sdk/ontology/actions/recordPhysicsMeasurement.ts",
+      "sha256": "ba8c612c08142a38a4c9cb7473451ef7da82915aab99a9f16365ffa94f46cfb4"
+    },
+    {
+      "path": "sdk/ontology/actions/runAccreditationAssessment.ts",
+      "sha256": "5e9c64ce3de9833eca128fb040cf23c1ded29f6b2f3f0edb6019c33bd049186a"
+    },
+    {
+      "path": "sdk/ontology/actions/submitDeploymentIntake.ts",
+      "sha256": "c22d949264541807e7901cd84ed0134705d432bc0ce6aec714e761149c100883"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "16aa19dddb968e3599b3d079baaf81183a54b8fbe0b3ef6117190553fd5a183d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "88602b404e2eaa3c8cc97932dce7ce88e8e2f139a7b850536769ef34d8a190f3"
+    },
+    {
+      "path": "sdk/ontology/objects/AccreditationAssessment.ts",
+      "sha256": "86ec4999fdc51437950f7048831c5bc3f3e0b4fae4a4fcf38189c88cc3c5b901"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorPhase.ts",
+      "sha256": "84f5fd7f8bf6d5c4e933eff49a0c1ac2db60ae2c3acb91cb3304a61ba4d0d595"
+    },
+    {
+      "path": "sdk/ontology/objects/MissionDeployment.ts",
+      "sha256": "1a9cb18f3e8049748d9d05c0c478b1a30cfb2101c20710423ccd7a968f54eb93"
+    },
+    {
+      "path": "sdk/ontology/objects/MissionDispatch.ts",
+      "sha256": "dd16e080f679f7d21bc0c7ae2bf7fdb4578086a90603c9afeeedb728654828d7"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicsMeasurement.ts",
+      "sha256": "433c5f5d606c36b9ae4f94ffa5f90a74eaeb2e9e898dfbd34e0e0aaee934c67c"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicReport.ts",
+      "sha256": "731f4f9b215a3dbb547dea49d837c8adc7d965431f1392b9118b16f1f91c1732"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9900
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitymissionoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9900")
+  (:iri-base "https://itonami.cloud/ns/community-mission-operations#")
+
+  (class :community-mission-operations/MissionDeployment
+    (:extends [:kotoba/Resource])
+    (:implements [:community-mission-operations/DomainGovernedArtifact])
+    (:primary-key :community-mission-operations/entityId)
+    (:required [:community-mission-operations/entityId :community-mission-operations/missionName :community-mission-operations/targetJurisdiction :community-mission-operations/missionType :community-mission-operations/intakeTimestamp :community-mission-operations/dispatched])
+    (:invariant "A MissionDeployment cannot transition to dispatched state unless all linked AccreditationAssessments have regulatoryStatus of 'approved'.")
+    (:meaning "governor"))
+
+  (class :community-mission-operations/AccreditationAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:community-mission-operations/DomainGovernedArtifact])
+    (:primary-key :community-mission-operations/entityId)
+    (:required [:community-mission-operations/entityId :community-mission-operations/jurisdictionCode :community-mission-operations/regulatoryStatus :community-mission-operations/notificationRequired :community-mission-operations/assessmentTimestamp :community-mission-operations/riskScore])
+    (:invariant "A PublicReport must have publiclyAccessible=true and transparencyLevel in {full, summary} before being linked to a completed MissionDispatch")
+    (:meaning "governor"))
+
+  (class :community-mission-operations/MissionDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:community-mission-operations/DomainGovernedArtifact])
+    (:primary-key :community-mission-operations/entityId)
+    (:required [:community-mission-operations/entityId :community-mission-operations/dispatchTimestamp :community-mission-operations/personnelCount :community-mission-operations/logisticsRoute :community-mission-operations/governorApproval :community-mission-operations/estimatedDuration])
+    (:invariant "GovernorPhase entries for a single MissionDeployment must have strictly increasing enteredAt timestamps and no overlapping active phases.")
+    (:meaning "governor"))
+
+  (class :community-mission-operations/PublicReport
+    (:extends [:kotoba/Resource])
+    (:implements [:community-mission-operations/DomainGovernedArtifact])
+    (:primary-key :community-mission-operations/entityId)
+    (:required [:community-mission-operations/entityId :community-mission-operations/publicationTimestamp :community-mission-operations/reportUrl :community-mission-operations/transparencyLevel :community-mission-operations/publiclyAccessible :community-mission-operations/reviewerCount])
+    (:invariant "Every PhysicsMeasurement must be linked to exactly one MissionDispatch and its measuredAt must fall within the dispatch's active window.")
+    (:meaning "governor"))
+
+  (class :community-mission-operations/GovernorPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:community-mission-operations/DomainGovernedArtifact])
+    (:primary-key :community-mission-operations/entityId)
+    (:required [:community-mission-operations/entityId :community-mission-operations/phaseName :community-mission-operations/phaseStatus :community-mission-operations/enteredAt :community-mission-operations/completedAt :community-mission-operations/checkpointRef])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A phase in the Mission Operations Governor superstep loop tracking mission lifecycle state."))
+
+  (class :community-mission-operations/PhysicsMeasurement
+    (:extends [:kotoba/Resource])
+    (:implements [:community-mission-operations/DomainGovernedArtifact])
+    (:primary-key :community-mission-operations/entityId)
+    (:required [:community-mission-operations/entityId :community-mission-operations/measurementType :community-mission-operations/measuredValue :community-mission-operations/unitOfMeasure :community-mission-operations/measuredAt :community-mission-operations/probeId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Physical-AI measurement record from the robotics probe for mission logistics optimization."))
+
+  (relation :community-mission-operations/deploymentHasAssessment
+    (:from :community-mission-operations/MissionDeployment)
+    (:to :community-mission-operations/AccreditationAssessment)
+    (:foreign-key :community-mission-operations/entityId))
+
+  (relation :community-mission-operations/assessmentEnablesDispatch
+    (:from :community-mission-operations/AccreditationAssessment)
+    (:to :community-mission-operations/MissionDispatch)
+    (:foreign-key :community-mission-operations/entityId))
+
+  (relation :community-mission-operations/dispatchProducesReport
+    (:from :community-mission-operations/MissionDispatch)
+    (:to :community-mission-operations/PublicReport)
+    (:foreign-key :community-mission-operations/entityId))
+
+  (relation :community-mission-operations/governorPhaseTracksDeployment
+    (:from :community-mission-operations/GovernorPhase)
+    (:to :community-mission-operations/MissionDeployment)
+    (:foreign-key :community-mission-operations/entityId))
+
+  (relation :community-mission-operations/dispatchInformsMeasurement
+    (:from :community-mission-operations/MissionDispatch)
+    (:to :community-mission-operations/PhysicsMeasurement)
+    (:foreign-key :community-mission-operations/entityId))
+
+  (action :community-mission-operations/submit-deployment-intake
+    (:target :community-mission-operations/MissionDeployment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new MissionDeployment record from the deployment intake form."))
+
+  (action :community-mission-operations/run-accreditation-assessment
+    (:target :community-mission-operations/AccreditationAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers the regulatory assessment for a jurisdiction and updates accreditation status."))
+
+  (action :community-mission-operations/approve-mission-dispatch
+    (:target :community-mission-operations/MissionDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves and dispatches a mission after governor sign-off and accreditation clearance."))
+
+  (action :community-mission-operations/publish-public-report
+    (:target :community-mission-operations/PublicReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes the mission outcome report to the transparency ledger."))
+
+  (action :community-mission-operations/advance-governor-phase
+    (:target :community-mission-operations/GovernorPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the Mission Operations Governor to the next superstep phase."))
+
+  (action :community-mission-operations/record-physics-measurement
+    (:target :community-mission-operations/PhysicsMeasurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a physical-AI probe measurement for logistics optimization."))
+
+)
