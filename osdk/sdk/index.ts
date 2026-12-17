@@ -1,23 +1,16 @@
-export {
-  advanceGovernorPhase,
-  approveMissionDispatch,
-  publishPublicReport,
-  recordPhysicsMeasurement,
-  runAccreditationAssessment,
-  submitDeploymentIntake,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AccreditationAssessment,
-  GovernorPhase,
-  MissionDeployment,
-  MissionDispatch,
-  PhysicsMeasurement,
-  PublicReport,
+  RepositoryAnchor,
+  Isic9900ConceptNode,
+  Isic9900CrosswalkEdge,
+  Isic9900Receipt,
+  Isic9900SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

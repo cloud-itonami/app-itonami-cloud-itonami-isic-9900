@@ -1,6 +1,6 @@
-export { AccreditationAssessment } from './objects/AccreditationAssessment.js';
-export { GovernorPhase } from './objects/GovernorPhase.js';
-export { MissionDeployment } from './objects/MissionDeployment.js';
-export { MissionDispatch } from './objects/MissionDispatch.js';
-export { PhysicsMeasurement } from './objects/PhysicsMeasurement.js';
-export { PublicReport } from './objects/PublicReport.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic9900ConceptNode } from './objects/Isic9900ConceptNode.js';
+export { Isic9900CrosswalkEdge } from './objects/Isic9900CrosswalkEdge.js';
+export { Isic9900Receipt } from './objects/Isic9900Receipt.js';
+export { Isic9900SchemeEntry } from './objects/Isic9900SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
