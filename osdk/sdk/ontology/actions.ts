@@ -1,6 +1,3 @@
-export { advanceGovernorPhase } from './actions/advanceGovernorPhase.js';
-export { approveMissionDispatch } from './actions/approveMissionDispatch.js';
-export { publishPublicReport } from './actions/publishPublicReport.js';
-export { recordPhysicsMeasurement } from './actions/recordPhysicsMeasurement.js';
-export { runAccreditationAssessment } from './actions/runAccreditationAssessment.js';
-export { submitDeploymentIntake } from './actions/submitDeploymentIntake.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

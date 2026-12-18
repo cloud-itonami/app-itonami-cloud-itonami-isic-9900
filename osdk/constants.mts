@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-9900" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-990-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.communitymissionoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic9900" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic9900" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Mission Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for extraterritorial mission deployment, accreditation, dispatch, and public-report publication under ISIC Rev.5 9900." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/community-mission-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-9900 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-9900: cloud-itonami-isic-9900" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic9900ToRepositoryAnchor",
+    "fromObject": "Isic9900SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic9900ToCanonicalParent",
+    "fromObject": "Isic9900SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-9900-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "MissionDeployment": "entityId",
-  "AccreditationAssessment": "entityId",
-  "MissionDispatch": "entityId",
-  "PublicReport": "entityId",
-  "GovernorPhase": "entityId",
-  "PhysicsMeasurement": "entityId"
+  "Isic9900SchemeEntry": "schemeEntryId",
+  "Isic9900ConceptNode": "conceptNodeId",
+  "Isic9900CrosswalkEdge": "crosswalkEdgeId",
+  "Isic9900Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-deployment-intake": {
-    "objectType": "MissionDeployment",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic9900SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "run-accreditation-assessment": {
-    "objectType": "AccreditationAssessment",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic9900ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-mission-dispatch": {
-    "objectType": "MissionDispatch",
-    "primaryKey": "entityId"
-  },
-  "publish-public-report": {
-    "objectType": "PublicReport",
-    "primaryKey": "entityId"
-  },
-  "advance-governor-phase": {
-    "objectType": "GovernorPhase",
-    "primaryKey": "entityId"
-  },
-  "record-physics-measurement": {
-    "objectType": "PhysicsMeasurement",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic9900CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
